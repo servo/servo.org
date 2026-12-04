@@ -86,6 +86,12 @@ Run [commit-triage](https://github.com/jdm/commit-triage) and go to <http://loca
 
 **TIP:** if you’re faced with hundreds of commits and it’s a real slog, try triaging the commits of one author at a time (`--sort-by-author` in commit-triage). Each author probably only works on a few things each month, so it’s a lot easier to keep the context of their work in your head.
 
+Generate the curated changelog after triaging the commits:
+
+`$ tools/generate-changelog.py commits.txt > changelog.md`
+
+This will generate a `changelog.md` file with different sections depending on the tags used during the triage process.
+
 ## How to start a local dev server
 
 1. `npm install`
