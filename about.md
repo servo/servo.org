@@ -37,7 +37,9 @@ Servo's roadmap is defined in the [project wiki](https://github.com/servo/servo/
             {% for talk in talks limit:5 %}<div class="card">
                   <div class="card-content">
                     {% if talk.youtube_id %}<div class="card-video">
-                      <iframe src="https://www.youtube.com/embed/{{ talk.youtube_id }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                      <iframe src="https://www.youtube.com/embed/{{ talk.youtube_id }}" title="{{ talk.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>{% elsif talk.embed %}<div class="card-video">
+                      <iframe src="{{ talk.embed }}" title="{{ talk.title }}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                     </div>{% elsif talk.video %}<div class="card-video">
                       <video src="{{ talk.video }}" controls></video>
                     </div>{% endif %}<span class="tag">{{ talk.date }}{% if talk.event %} at <a href="{{ talk.event_url }}">{{ talk.event }}</a>{% endif %}</span>
