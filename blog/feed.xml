@@ -4,12 +4,214 @@
   <subtitle>All the entries in the Servo blog.</subtitle>
   <link href="https://servo.org/blog/feed.xml" rel="self"/>
   <link href="https://servo.org"/>
-  <updated>2026-11-25T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <id>https://servo.org</id>
   <author>
     <name>Servo Team</name>
     <email>info@servo.org</email>
   </author>
+  <entry>
+    <title>Servo 0.9.0 (or November in Servo): popovers, smarter forms, and Google Docs</title>
+    <link href="https://servo.org/blog/2026/12/11/servo-0.9.0-release/"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <id>https://servo.org/blog/2026/12/11/servo-0.9.0-release/</id>
+    <content xml:lang="en" type="html">&lt;p&gt;&lt;a href=&quot;https://github.com/servo/servo/releases/tag/v0.9.0&quot;&gt;&lt;strong&gt;Servo 0.9.0&lt;/strong&gt;&lt;/a&gt; is out, with &lt;strong&gt;585 commits&lt;/strong&gt; since 0.8.0!
+This time we’re trying something different for this blog post, instead of going through every change in detail, we’ll cover the highlights in the post, and you can find all the details about the changes in our new &lt;strong&gt;curated changelog&lt;/strong&gt;, included &lt;a href=&quot;https://github.com/servo/servo/releases/tag/v0.9.0&quot;&gt;with the release&lt;/a&gt;.
+Thanks to all &lt;strong&gt;67 contributors&lt;/strong&gt; who made this release happen.&lt;/p&gt;
+&lt;figure&gt;
+    &lt;a href=&quot;https://servo.org/img/blog/2026-12-servo-0.9.png&quot;&gt;&lt;img src=&quot;https://servo.org/img/blog/2026-12-servo-0.9.png&quot; alt=&quot;Churuleto, a grey cat, with boxes showing new features in Servo 0.9.0: popover, :user-valid and :user-invalid, RTL lists, random(), align-content and text-underline-offset&quot; /&gt;&lt;/a&gt;
+&lt;/figure&gt;
+&lt;h2 id=&quot;popovers-and-dialogs&quot; tabindex=&quot;-1&quot;&gt;Popovers and dialogs &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#popovers-and-dialogs&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Servo now supports the &lt;strong&gt;popover&lt;/strong&gt; attribute, so you can build things like menus or tooltips without JavaScript.
+Popovers close when you click outside them (light dismiss) or press &lt;kbd&gt;Esc&lt;/kbd&gt;, and dialogs can do the same with &lt;strong&gt;closedby=“any”&lt;/strong&gt;. &lt;strong&gt;Modal dialogs&lt;/strong&gt; now block the rest of the page.&lt;/p&gt;
+&lt;p&gt;These are rendered in the &lt;strong&gt;top layer&lt;/strong&gt;, supporting the &lt;strong&gt;::backdrop&lt;/strong&gt; pseudo-element which allows styling the area behind a popover or modal dialog.&lt;/p&gt;
+&lt;figure&gt;
+    &lt;video src=&quot;https://servo.org/img/blog/2026-12-dialog.webm&quot; style=&quot;max-height: 50vh; display: block; margin-inline: auto&quot; autoplay=&quot;&quot; muted=&quot;&quot; loop=&quot;&quot;&gt;servoshell 0.9.0 showing a sleeping orange cat (Mango). Clicking the page opens a modal dialog asking &quot;Do you want to wake up Mango?&quot;, and clicking &quot;Yes&quot; changes the picture to one where the cat is awake.&lt;/video&gt;
+&lt;/figure&gt;
+&lt;h2 id=&quot;smarter-forms&quot; tabindex=&quot;-1&quot;&gt;Smarter forms &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#smarter-forms&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Forms got a lot better in this release with the addition of several features:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The &lt;strong&gt;:user-valid&lt;/strong&gt;, &lt;strong&gt;:user-invalid&lt;/strong&gt;, &lt;strong&gt;:required&lt;/strong&gt;, &lt;strong&gt;:optional&lt;/strong&gt;, &lt;strong&gt;:in-range&lt;/strong&gt;, &lt;strong&gt;:out-of-range&lt;/strong&gt; and &lt;strong&gt;:default&lt;/strong&gt; pseudo-classes are supported, so you can customize your form further.&lt;/li&gt;
+&lt;li&gt;The &lt;strong&gt;:focus-visible&lt;/strong&gt; pseudo-class makes the default &lt;strong&gt;focus ring&lt;/strong&gt; show up only when it’s useful, like in keyboard navigation. &lt;strong&gt;:focus-within&lt;/strong&gt; is supported too.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;showPicker()&lt;/strong&gt; method on &lt;code&gt;&amp;lt;input&amp;gt;&lt;/code&gt; elements.&lt;/li&gt;
+&lt;li&gt;The &lt;strong&gt;inputmode&lt;/strong&gt; attribute, so text fields can choose which virtual keyboard to show on touch devices (only supported on OpenHarmony for now).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; dropdowns now open on mousedown, like in other browsers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;new-in-css&quot; tabindex=&quot;-1&quot;&gt;New in CSS &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#new-in-css&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;align-content&lt;/strong&gt; now works on block containers and table cells, so you can center content vertically easily.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;text-underline-offset&lt;/strong&gt; property.&lt;/li&gt;
+&lt;li&gt;The &lt;strong&gt;random()&lt;/strong&gt; function.&lt;/li&gt;
+&lt;li&gt;Partial support for &lt;strong&gt;dominant-baseline&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Registered custom properties (&lt;strong&gt;@property&lt;/strong&gt;) now animate smoothly in transitions and animations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;We’ve also fixed some issues on right-to-left pages, where scrolling now starts on the right side and lists indent properly.&lt;/p&gt;
+&lt;h2 id=&quot;real-world-compat&quot; tabindex=&quot;-1&quot;&gt;Real world compat &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#real-world-compat&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Google Docs&lt;/strong&gt; now loads in Servo when experimental web platform features are enabled (&lt;code&gt;--enable-experimental-web-platform-features&lt;/code&gt;)!&lt;/p&gt;
+&lt;figure&gt;
+    &lt;a href=&quot;https://servo.org/img/blog/2026-12-google-docs.png&quot;&gt;&lt;img src=&quot;https://servo.org/img/blog/2026-12-google-docs.png&quot; alt=&quot;servoshell 0.9.0 showing a Google Docs document titled &#39;Servo example&#39;, with the toolbar, the document tabs sidebar, and the text &#39;Servo can now render Google Docs!&#39; followed by a list with three items in different colours&quot; /&gt;&lt;/a&gt;
+&lt;/figure&gt;
+&lt;p&gt;WebGPU content works nicely too when enabled with the same flag, like this cloth simulation from &lt;a href=&quot;https://mrdoob.github.io/codevember-2026/01/&quot;&gt;mrdoob’s Codevember 2026&lt;/a&gt;:&lt;/p&gt;
+&lt;figure&gt;
+    &lt;a href=&quot;https://servo.org/img/blog/2026-12-webgpu-codevember.png&quot;&gt;&lt;img src=&quot;https://servo.org/img/blog/2026-12-webgpu-codevember.png&quot; alt=&quot;servoshell 0.9.0 running mrdoob&#39;s Codevember 2026 &#39;Fold&#39; WebGPU demo: a glossy, rainbow-coloured cloth falling and folding onto the floor&quot; /&gt;&lt;/a&gt;
+&lt;/figure&gt;
+&lt;p&gt;Cookiebot consent dialogs (used on many news sites) are no longer slow, and Cloudflare’s challenge widget now shows up, although verification doesn’t pass yet.&lt;/p&gt;
+&lt;p&gt;We’re interested to hear how well your favourite websites run in Servo! Report successes in &lt;a href=&quot;https://servo.zulipchat.com/#narrow/channel/263398-general/topic/Servo.20web.20compat.20success.20stories/with/612898341&quot;&gt;this Zulip thread&lt;/a&gt; or &lt;a href=&quot;https://github.com/servo/servo/discussions/49037&quot;&gt;this GitHub discussion&lt;/a&gt;, and failures &lt;a href=&quot;https://github.com/servo/servo/issues&quot;&gt;in our GitHub issues&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;faster-and-leaner&quot; tabindex=&quot;-1&quot;&gt;Faster and leaner &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#faster-and-leaner&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;We’ve been working on performance over the last few months, including this last release.&lt;/p&gt;
+&lt;p&gt;Running the official &lt;strong&gt;&lt;a href=&quot;https://browserbench.org/Speedometer3.1/&quot;&gt;Speedometer 3.1&lt;/a&gt;&lt;/strong&gt; on the same laptop, Servo’s score went from 7.66 in 0.6.0 (September) to 11.84 in 0.9.0, a &lt;strong&gt;55% improvement&lt;/strong&gt;. Each iteration now takes 2.68 seconds instead of 10.65 seconds, about &lt;strong&gt;4 times faster&lt;/strong&gt;. Memory use is also much lower, with the average going from 2,833 MB to 1,063 MB and the peak from 4,883 MB to 1,255 MB.&lt;/p&gt;
+&lt;div class=&quot;_perf-charts&quot;&gt;
+  &lt;figure&gt;&lt;canvas id=&quot;_perf-score&quot; role=&quot;img&quot; aria-label=&quot;Speedometer 3.1 score per release: 0.6.0 7.66, 0.7.0 7.84, 0.8.0 11.12, 0.9.0 11.84&quot;&gt;&lt;/canvas&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;canvas id=&quot;_perf-time&quot; role=&quot;img&quot; aria-label=&quot;Speedometer 3.1 time per iteration per release: 0.6.0 10.65 s, 0.7.0 10.36 s, 0.8.0 3.64 s, 0.9.0 2.68 s&quot;&gt;&lt;/canvas&gt;&lt;/figure&gt;
+  &lt;figure&gt;&lt;canvas id=&quot;_perf-memory&quot; role=&quot;img&quot; aria-label=&quot;Memory use during Speedometer 3.1 per release, average and peak: 0.6.0 2,833 and 4,883 MB, 0.7.0 1,704 and 2,616 MB, 0.8.0 1,090 and 1,323 MB, 0.9.0 1,063 and 1,255 MB&quot;&gt;&lt;/canvas&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;style&gt;
+  ._perf-charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    padding-bottom: 1em;
+  }
+  ._perf-charts figure {
+    flex: 1 1 15em;
+    margin: 0;
+    min-height: 16em;
+  }
+&lt;/style&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/chart.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = &quot;#4b4b4b&quot;;
+  const releases = [&quot;0.6.0&quot;, &quot;0.7.0&quot;, &quot;0.8.0&quot;, &quot;0.9.0&quot;];
+  const blue = &quot;#1192e8&quot;;
+  const green = &quot;#42be65&quot;;
+  const line = (label, data, color) =&gt; ({
+    label, data,
+    borderColor: color, backgroundColor: color,
+    borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+  });
+  const options = (title, unit, legend) =&gt; ({
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: &quot;index&quot;, intersect: false },
+    scales: {
+      x: { grid: { display: false } },
+      y: { beginAtZero: true, grid: { color: &quot;#e5e5e5&quot; }, ticks: { callback: v =&gt; v + unit } },
+    },
+    plugins: {
+      title: { display: true, text: title, font: { size: 16, weight: &quot;bold&quot; } },
+      legend: { display: legend },
+      tooltip: { callbacks: { label: c =&gt; c.dataset.label + &quot;: &quot; + c.parsed.y.toLocaleString() + unit } },
+    },
+  });
+  new Chart(document.getElementById(&quot;_perf-score&quot;), {
+    type: &quot;line&quot;,
+    data: { labels: releases, datasets: [line(&quot;Score&quot;, [7.66, 7.84, 11.12, 11.84], blue)] },
+    options: options(&quot;Score (higher is better)&quot;, &quot;&quot;, false),
+  });
+  new Chart(document.getElementById(&quot;_perf-time&quot;), {
+    type: &quot;line&quot;,
+    data: { labels: releases, datasets: [line(&quot;Time per iteration&quot;, [10.65, 10.36, 3.64, 2.68], blue)] },
+    options: options(&quot;Time per iteration (lower is better)&quot;, &quot; s&quot;, false),
+  });
+  new Chart(document.getElementById(&quot;_perf-memory&quot;), {
+    type: &quot;line&quot;,
+    data: { labels: releases, datasets: [
+      line(&quot;Peak&quot;, [4883, 2616, 1323, 1255], green),
+      line(&quot;Average&quot;, [2833, 1704, 1090, 1063], blue),
+    ] },
+    options: options(&quot;Memory (lower is better)&quot;, &quot; MB&quot;, true),
+  });
+})();
+&lt;/script&gt;
+&lt;p&gt;In this release, the text shaping backend has been moved to &lt;strong&gt;&lt;a href=&quot;https://github.com/harfbuzz/harfrust&quot;&gt;HarfRust&lt;/a&gt;&lt;/strong&gt;, a Rust port of HarfBuzz, by default. In local testing it’s as fast as HarfBuzz in Servo.
+We have also made several performance related patches on this release, like sharing system fonts between documents, making &lt;code&gt;matches()&lt;/code&gt;, &lt;code&gt;closest()&lt;/code&gt; and &lt;code&gt;querySelector()&lt;/code&gt; cache parsed selectors like other browsers, and fixing memory growing to several GB on pages with many images that use the same source.
+You can find the rest of the performance improvements in the changelog.&lt;/p&gt;
+&lt;h2 id=&quot;for-embedders&quot; tabindex=&quot;-1&quot;&gt;For embedders &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#for-embedders&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;These are the most important changes in the Servo embedding API in this release:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Android&lt;/strong&gt;: Shows and hides the on-screen keyboard by itself. There are simple callbacks to notify about page loads.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C API&lt;/strong&gt;: Apps using this API can now decide when Servo draws each frame, which is useful when rendering broadcast graphics.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebDriver&lt;/strong&gt;: Waits for pages to finish loading and for new windows to open.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TLS&lt;/strong&gt;: Embedders can chose their own crypto provider for secure connections, instead of the built-in one.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;in-the-works&quot; tabindex=&quot;-1&quot;&gt;In the works &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#in-the-works&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;As usual we’re working on many other things that are still behind runtime flags, you can try most of them with &lt;code&gt;--enable-experimental-web-platform-features&lt;/code&gt; (or the &lt;em&gt;Enable experimental prefs&lt;/em&gt; button ☢️ in servoshell). Some highlights:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vertical writing modes&lt;/strong&gt;: Layout code has been refactored to be able to support vertical writing modes in Servo.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebGL 2&lt;/strong&gt;: 3D scenes built with popular libraries like three.js, Babylon.js and PlayCanvas render much closer to other browsers, including proper lighting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accessibility&lt;/strong&gt;: Screen readers can now navigate pages and activate links.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rich text editing&lt;/strong&gt; in contenteditable now shows the caret, and the &lt;code&gt;outdent&lt;/code&gt; command is supported.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Folder uploads&lt;/strong&gt;: Websites can let you pick or drag a whole folder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;aspect-ratio&lt;/strong&gt; on blocks, flex and grid containers.&lt;/li&gt;
+&lt;li&gt;Saving the &lt;strong&gt;HTTP cache&lt;/strong&gt; to disk.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;WebXR&lt;/strong&gt; also works again with OpenXR headsets on Windows, like the Meta Quest 3.&lt;/p&gt;
+&lt;h2 id=&quot;new-contributors&quot; tabindex=&quot;-1&quot;&gt;New contributors &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#new-contributors&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A special thanks to the following people for landing their first patch in Servo:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Drin (&lt;a href=&quot;https://github.com/drindr&quot;&gt;@drindr&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/50168&quot;&gt;#50168&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Elliot Zhang (&lt;a href=&quot;https://github.com/z11i&quot;&gt;@z11i&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/49772&quot;&gt;#49772&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Flawed (&lt;a href=&quot;https://github.com/Flawedsora&quot;&gt;@Flawedsora&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/50071&quot;&gt;#50071&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;hhhwsqhhh (&lt;a href=&quot;https://github.com/hhhwsqhhh&quot;&gt;@hhhwsqhhh&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/47980&quot;&gt;#47980&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Jacob MacKenzie-Websdale (&lt;a href=&quot;https://github.com/mwja&quot;&gt;@mwja&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/49724&quot;&gt;#49724&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mac Mansfield-Parisi (&lt;a href=&quot;https://github.com/Macman1234&quot;&gt;@Macman1234&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/50166&quot;&gt;#50166&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Mrinal Joshi (&lt;a href=&quot;https://github.com/thepigdestroyer&quot;&gt;@thepigdestroyer&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/49944&quot;&gt;#49944&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;rooiratel (&lt;a href=&quot;https://github.com/rooiratel&quot;&gt;@rooiratel&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/50324&quot;&gt;#50324&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Russell Bicknell (&lt;a href=&quot;https://github.com/bicknellr&quot;&gt;@bicknellr&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/50105&quot;&gt;#50105&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;sageliem (&lt;a href=&quot;https://github.com/sageliem&quot;&gt;@sageliem&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/49690&quot;&gt;#49690&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;ZettaScript (&lt;a href=&quot;https://github.com/ZettaScript&quot;&gt;@ZettaScript&lt;/a&gt;, &lt;a href=&quot;https://github.com/servo/servo/pull/49694&quot;&gt;#49694&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Interested in helping build a web browser?
+Take a look at our &lt;a href=&quot;https://starters.servo.org/&quot;&gt;curated list&lt;/a&gt; of issues that are good for new contributors!&lt;/p&gt;
+&lt;h2 id=&quot;donations&quot; tabindex=&quot;-1&quot;&gt;Donations &lt;a class=&quot;header-anchor&quot; href=&quot;https://servo.org/blog/2026/12/11/servo-0.9.0-release/#donations&quot;&gt;
+        &lt;span class=&quot;icon hashlink&quot;&gt;&lt;i class=&quot;fas fa-link&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Thanks again for your generous support!
+We are now receiving &lt;strong&gt;7854 USD/month&lt;/strong&gt; (-3% from October) in recurring donations.
+This helps us cover the cost of our &lt;strong&gt;&lt;a href=&quot;https://ci0.servo.org/&quot;&gt;speedy&lt;/a&gt; &lt;a href=&quot;https://ci1.servo.org/&quot;&gt;CI&lt;/a&gt; &lt;a href=&quot;https://ci2.servo.org/&quot;&gt;and&lt;/a&gt; &lt;a href=&quot;https://ci3.servo.org/&quot;&gt;benchmarking&lt;/a&gt; &lt;a href=&quot;https://ci4.servo.org/&quot;&gt;servers&lt;/a&gt;&lt;/strong&gt;, one of our latest &lt;strong&gt;&lt;a href=&quot;https://www.outreachy.org/alums/2026-05/#:~:text=Servo&quot;&gt;Outreachy interns&lt;/a&gt;&lt;/strong&gt;, and funding &lt;strong&gt;&lt;a href=&quot;https://servo.org/blog/2026/09/15/one-year-of-sponsorship/&quot;&gt;maintainer work&lt;/a&gt;&lt;/strong&gt; that helps more people contribute to Servo, &lt;strong&gt;&lt;a href=&quot;https://github.com/servo/project/issues/252&quot;&gt;feature development&lt;/a&gt;&lt;/strong&gt;, and the &lt;strong&gt;&lt;a href=&quot;https://github.com/servo/project/issues/254&quot;&gt;split-off of SmallVec&lt;/a&gt;&lt;/strong&gt; into its own independent project.&lt;/p&gt;
+&lt;p&gt;Servo is also on &lt;a href=&quot;https://thanks.dev/&quot;&gt;thanks.dev&lt;/a&gt;, and already &lt;strong&gt;39 GitHub users&lt;/strong&gt; (+2 from October) that depend on Servo are sponsoring us there.
+If you use Servo libraries like &lt;a href=&quot;https://crates.io/crates/url/reverse_dependencies&quot;&gt;url&lt;/a&gt;, &lt;a href=&quot;https://crates.io/crates/html5ever/reverse_dependencies&quot;&gt;html5ever&lt;/a&gt;, &lt;a href=&quot;https://crates.io/crates/selectors/reverse_dependencies&quot;&gt;selectors&lt;/a&gt;, or &lt;a href=&quot;https://crates.io/crates/cssparser/reverse_dependencies&quot;&gt;cssparser&lt;/a&gt;, signing up for &lt;a href=&quot;https://thanks.dev/&quot;&gt;thanks.dev&lt;/a&gt; could be a good way for you (or your employer) to give back to the community.&lt;/p&gt;
+&lt;p&gt;We now have &lt;a href=&quot;https://servo.org/blog/2025/11/21/sponsorship-tiers/&quot;&gt;&lt;strong&gt;sponsorship tiers&lt;/strong&gt;&lt;/a&gt; that allow you or your organisation to donate to the Servo project with public acknowledgement of your support.
+If you’re interested in this kind of sponsorship, please contact us at &lt;a href=&quot;mailto:join@servo.org&quot;&gt;join@servo.org&lt;/a&gt;.&lt;/p&gt;
+&lt;figure class=&quot;_fig&quot; style=&quot;width: 100%; margin: 1em 0;&quot;&gt;&lt;div class=&quot;_flex&quot; style=&quot;height: calc(1lh + 3em); flex-flow: column nowrap; text-align: left;&quot;&gt;
+    &lt;div style=&quot;position: relative; text-align: right;&quot;&gt;
+        &lt;div style=&quot;position: absolute; right: calc(100% - 100% * 7854 / 10000); padding-right: 0.5em;&quot;&gt;&lt;strong&gt;7854&lt;/strong&gt; USD/month&lt;/div&gt;
+        &lt;div style=&quot;position: absolute; margin-left: calc(100% * 7854 / 10000); height: calc(1lh + 1.5em); border-left: 1px solid;&quot;&gt;&lt;/div&gt;
+        &lt;div style=&quot;position: absolute; margin-left: calc(100% - 0.5em); height: calc(1lh + 1.5em); border-left: 1px solid;&quot;&gt;&lt;/div&gt;
+        &lt;div style=&quot;padding-right: 1em;&quot;&gt;&lt;strong&gt;10000&lt;/strong&gt;&lt;!-- USD/month --&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;progress value=&quot;7854&quot; max=&quot;10000&quot; style=&quot;transform: scale(3); transform-origin: top left; width: calc(100% / 3);&quot;&gt;&lt;/progress&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Use of donations is decided transparently via the Technical Steering Committee’s public &lt;strong&gt;&lt;a href=&quot;https://github.com/servo/project/blob/main/FUNDING_REQUEST.md&quot;&gt;funding request process&lt;/a&gt;&lt;/strong&gt;, and active proposals are tracked in &lt;a href=&quot;https://github.com/servo/project/issues/187&quot;&gt;servo/project#187&lt;/a&gt;.
+For more details, head to our &lt;a href=&quot;https://servo.org/sponsorship/&quot;&gt;Sponsorship page&lt;/a&gt;.&lt;/p&gt;
+&lt;style&gt;
+    kbd {
+        background: #00000020;
+        margin: 0 0.125rem;
+        padding: 0.125rem;
+        border-radius: 0.25rem;
+    }
+&lt;/style&gt;
+</content>
+  </entry>
   <entry>
     <title>October in Servo: video captions and inert content</title>
     <link href="https://servo.org/blog/2026/11/25/october-in-servo/"/>
@@ -2499,22 +2701,6 @@ For more details, head to our &lt;a href=&quot;https://servo.org/sponsorship/&qu
         }, true);
     })();
 &lt;/script&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Servo is now available on crates.io</title>
-    <link href="https://servo.org/blog/2026/04/13/servo-0.1.0-release/"/>
-    <updated>2026-04-13T00:00:00Z</updated>
-    <id>https://servo.org/blog/2026/04/13/servo-0.1.0-release/</id>
-    <content xml:lang="en" type="html">&lt;p&gt;Today the Servo team has released v0.1.0 of the servo crate.
-This is our &lt;strong&gt;first &lt;a href=&quot;https://crates.io/crates/servo&quot;&gt;crates.io release&lt;/a&gt;&lt;/strong&gt; of the &lt;code&gt;servo&lt;/code&gt; crate that allows Servo to be used as a library.&lt;/p&gt;
-&lt;p&gt;We currently do not have any plans of publishing our demo browser servoshell to &lt;a href=&quot;http://crates.io/&quot;&gt;crates.io&lt;/a&gt;.
-In the 5 releases since our initial GitHub release in October 2025, our release process has matured, with the main “bottleneck” now being the human-written monthly blog post.
-Since we’re quite excited about this release, we decided to not wait for the monthly blog post to be finished, but promise to deliver the monthly update in the coming weeks.&lt;/p&gt;
-&lt;p&gt;As you can see from the version number, this release is not a 1.0 release. In fact, we still haven’t finished discussing what 1.0 means for Servo.
-Nevertheless, the increased version number reflects our growing confidence in &lt;strong&gt;&lt;a href=&quot;https://docs.rs/Servo&quot;&gt;Servo’s embedding API&lt;/a&gt;&lt;/strong&gt; and its ability to meet some users’ needs.&lt;/p&gt;
-&lt;p&gt;In the meantime we also decided to offer a long-term support (LTS) version of Servo, since breaking changes in the regular monthly releases are expected and some embedders might prefer doing major upgrades on a scheduled half-yearly basis while still receiving security updates and (hopefully!) some migration guides.
-For more details on the LTS release, see the respective &lt;a href=&quot;https://book.servo.org/embedding/lts-release.html&quot;&gt;section in the Servo book&lt;/a&gt;.&lt;/p&gt;
 </content>
   </entry>
 </feed>
