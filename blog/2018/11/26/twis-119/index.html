@@ -3,6 +3,19 @@
   <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Helps with theme detection from ls-->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })()
+  </script>
+
   
   <title>This Week In Servo 119 - Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.</title>
   <meta property="og:title" content="This Week In Servo 119 - Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.">
@@ -38,7 +51,7 @@
           <img src="/svg/servo-color.svg" alt="This Week In Servo 119">
         </a>
 
-        <button id="hamburgerMenu" class="navbar-burger" data-target="navbar-menu" aria-label="menu" aria-expanded="false" type="button">
+        <button id="hamburgerMenu" class="navbar-burger" data-target="navbar-menu" aria-label="Toggle navigation menu" aria-controls="navbar-menu" aria-expanded="false" type="button">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -198,6 +211,12 @@
             </div>
           
         
+
+        <!-- Theme toggle btn -->
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle dark/light mode">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun"></i>
+        </button>
         <div class="navbar-end">
     
       <a class="social-link is-github-color" title="GitHub" href="https://github.com/servo/servo">
@@ -229,15 +248,27 @@
 
   const toggleMenu = () => {
     const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
-    hamburger.setAttribute('aria-expanded', !isExpanded);
-    menu.classList.toggle('is-active', isExpanded);
+    const nextExpanded = !isExpanded;
+    hamburger.setAttribute('aria-expanded', String(nextExpanded));
+    hamburger.classList.toggle('is-active', nextExpanded);
+    menu.classList.toggle('is-active', nextExpanded);
   };
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', toggleMenu);
+  }
 
-  // Toggle on click
-  hamburger.addEventListener('click', toggleMenu);
-
-
+  // Theme switch logic
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle?.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') ||'light';
+    const nextTheme = currentTheme == 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try{
+      localStorage.setItem('theme', nextTheme)
+    } catch (e) {}
+  });
 </script>
+
           <div class="content" id="This Week In Servo 119">
             
 <div class="blog-hero">
@@ -331,7 +362,12 @@ we merged 243 PRs in the Servo organization’s repositories.</p>
   <div class="container">
     <div class="two-column inner-container">
       <div class="column">
-        <div class="logo"><a href="https://linuxfoundation.eu"><img src="/img/lf-europe-logo.png" alt="Linux Foundation Europe logo" width="250"></a></div>
+        <div class="logo">
+          <a href="https://linuxfoundation.eu">
+            <img class="footer-logo--light" src="/img/lf-europe-logo.png" alt="Linux Foundation Europe logo" width="250">
+            <img class="footer-logo--dark" src="/img/lf-europe-white.svg" alt="Linux Foundation Europe logo" width="250">
+          </a>
+        </div>
         <p>&copy; 2026 The Servo Project Developers</p>
         <p>Copyright &copy; Servo is a project of <a class="footer-link" href="https://linuxfoundation.eu/">Linux Foundation Europe</a>.</p>
         <p>For website terms of use, trademark policy and other project policies please see <a class="footer-link" href="https://lfprojects.org">https://lfprojects.org</a>.</p>
@@ -343,17 +379,6 @@ we merged 243 PRs in the Servo organization’s repositories.</p>
     </div>
   </div>
 </div>
-
-<script>
-  (() => {
-    const burger = document.querySelector(".navbar-burger");
-    const menu = document.querySelector(".navbar-menu");
-    burger.onclick = () => {
-      burger.classList.toggle('is-active');
-      menu.classList.toggle('is-active');
-    };
-  })();
-</script>
 
     </footer>
   </body>

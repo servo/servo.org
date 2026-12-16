@@ -3,6 +3,19 @@
   <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Helps with theme detection from ls-->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })()
+  </script>
+
   
   <title>Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.</title>
   <meta property="og:title" content="Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.">
@@ -37,7 +50,7 @@
           <img src="/svg/servo-color.svg" alt="Home">
         </a>
 
-        <button id="hamburgerMenu" class="navbar-burger" data-target="navbar-menu" aria-label="menu" aria-expanded="false" type="button">
+        <button id="hamburgerMenu" class="navbar-burger" data-target="navbar-menu" aria-label="Toggle navigation menu" aria-controls="navbar-menu" aria-expanded="false" type="button">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -197,6 +210,12 @@
             </div>
           
         
+
+        <!-- Theme toggle btn -->
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Toggle dark/light mode">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun"></i>
+        </button>
         <div class="navbar-end">
     
       <a class="social-link is-github-color" title="GitHub" href="https://github.com/servo/servo">
@@ -228,20 +247,33 @@
 
   const toggleMenu = () => {
     const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
-    hamburger.setAttribute('aria-expanded', !isExpanded);
-    menu.classList.toggle('is-active', isExpanded);
+    const nextExpanded = !isExpanded;
+    hamburger.setAttribute('aria-expanded', String(nextExpanded));
+    hamburger.classList.toggle('is-active', nextExpanded);
+    menu.classList.toggle('is-active', nextExpanded);
   };
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', toggleMenu);
+  }
 
-  // Toggle on click
-  hamburger.addEventListener('click', toggleMenu);
-
-
+  // Theme switch logic
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle?.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') ||'light';
+    const nextTheme = currentTheme == 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try{
+      localStorage.setItem('theme', nextTheme)
+    } catch (e) {}
+  });
 </script>
+
     <main>
       <section class="section" id="homeHero" aria-label="What is Servo">
   <div class="hero-body">
     <div class="container">
-      <img class="hero-img" src="/svg/servo-color-positive-no-container.svg" alt="Home">
+      <img class="hero-img hero-img--light" src="/svg/servo-color-positive-no-container.svg" alt="Home">
+      <img class="hero-img hero-img--dark" src="/svg/servo-color-negative-no-container.svg" alt="Home">
       <h1 class="title center-text">
         Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.
       </h1>
@@ -261,34 +293,34 @@
     <div class="features">
       <div class="section-feature center-text">
         <img src="/img/home-embeddable.png" alt="" />
-        <p class="subtitle green">Embeddable</p>
+        <h2 class="subtitle green">Embeddable</h2>
         <p>Servo provides a <strong>WebView API</strong> so other applications can use it to embed web content.</p>
       </div>
       <div class="section-feature center-text">
         <img src="/img/home-memory-safe.png" alt="" />
-        <p class="subtitle pink">Memory-safe</p>
+        <h2 class="subtitle pink">Memory-safe</h2>
         <p>Servo takes advantage of the memory safety features of the <strong>Rust programming language</strong>, resulting in fewer vulnerabilities related to memory and concurrency.</p>
       </div>
       <div class="section-feature center-text">
         <img src="/img/home-modular.png" alt="" />
-        <p class="subtitle orange">Modular</p>
+        <h2 class="subtitle orange">Modular</h2>
         <p>Built with a modular architecture and powered by widely-used Rust crates, Servo makes it <strong>easier to customize and adapt</strong> a high-performance browser engine to your needs.</p>
       </div>
     </div>
     <div class="features">
       <div class="section-feature center-text">
         <img src="/img/home-parallel.png" alt="" />
-        <p class="subtitle yellow">Parallel</p>
+        <h2 class="subtitle yellow">Parallel</h2>
         <p>Servo uses concurrency and parallelism for <strong>faster and more energy-efficient rendering of web content</strong> on multi-core devices.</p>
       </div>
       <div class="section-feature center-text">
         <img src="/img/home-multi-platform.png" alt="" />
-        <p class="subtitle purple">Cross platform</p>
+        <h2 class="subtitle purple">Cross platform</h2>
         <p>Servo has <strong>multi-platform support</strong>, including Windows, macOS, Linux, Android, and OpenHarmony. In addition, Servo can be ported and adapted to <strong>embedded devices</strong>.</p>
       </div>
       <div class="section-feature center-text">
         <img src="/img/home-independent.png" alt="" />
-        <p class="subtitle mid-turquoise">Independent</p>
+        <h2 class="subtitle mid-turquoise">Independent</h2>
         <p>Servo is a project managed with <strong>open governance under Linux Foundation Europe</strong> through our Technical Steering Committee.</p>
       </div>
     </div>
@@ -302,28 +334,28 @@
             <div class="card">
               <div class="card-content">
                 <span class="tag">2026-12-11</span>
-                <p class="post-title"><a href="/blog/2026/12/11/servo-0.9.0-release/">Servo 0.9.0 (or November in Servo): popovers, smarter forms, and Google Docs</a></p>
+                <h3 class="post-title"><a href="/blog/2026/12/11/servo-0.9.0-release/">Servo 0.9.0 (or November in Servo): popovers, smarter forms, and Google Docs</a></h3>
                 <p class="post-summary">Plus CSS align-content and text-underline-offset properties, random() function, and performance improvements.</p>
               </div>
             </div>
             <div class="card">
               <div class="card-content">
                 <span class="tag">2026-11-25</span>
-                <p class="post-title"><a href="/blog/2026/11/25/october-in-servo/">October in Servo: video captions and inert content</a></p>
+                <h3 class="post-title"><a href="/blog/2026/11/25/october-in-servo/">October in Servo: video captions and inert content</a></h3>
                 <p class="post-summary">Plus WebAudio nodes, image inputs, and more!</p>
               </div>
             </div>
             <div class="card">
               <div class="card-content">
                 <span class="tag">2026-11-05</span>
-                <p class="post-title"><a href="/blog/2026/11/05/september-in-servo/">September in Servo: &lt;progress>, rounded rectangles, and more!</a></p>
+                <h3 class="post-title"><a href="/blog/2026/11/05/september-in-servo/">September in Servo: &lt;progress>, rounded rectangles, and more!</a></h3>
                 <p class="post-summary">Plus new CSS functions and WebGL2 improvements.</p>
               </div>
             </div>
             <div class="card">
               <div class="card-content">
                 <span class="tag">2026-10-09</span>
-                <p class="post-title"><a href="/blog/2026/10/09/august-in-servo/">August in Servo: CSS Grid, text selection, and more!</a></p>
+                <h3 class="post-title"><a href="/blog/2026/10/09/august-in-servo/">August in Servo: CSS Grid, text selection, and more!</a></h3>
                 <p class="post-summary">Plus accessibility and navigation improvements.</p>
               </div>
             </div>
@@ -586,6 +618,8 @@
 }
 
 .inner-container__logos {
+  background-color: #ffffff;
+  color: #2d3748;
   border: 1px solid var(--midturquoise);
   max-width: 800px;
   margin-left: auto;
@@ -595,10 +629,19 @@
 }
 
 .inner-container__logos h3 {
+  color: #1a202c;
   border-bottom: 1px solid var(--midturquoise);
   padding-top: var(--12px);
   padding-bottom: var(--12px);
   font-size: var(--step-1);
+}
+
+.inner-container__logos a {
+  color: var(--midturquoise);
+}
+
+.inner-container__logos a:hover {
+  color: var(--darkturquoise);
 }
 
 </style>
@@ -622,6 +665,7 @@
 
 
 </style>
+
     </main>
     <div class="contact" aria-label="Contact information">
     <div class="container">
@@ -646,7 +690,12 @@
   <div class="container">
     <div class="two-column inner-container">
       <div class="column">
-        <div class="logo"><a href="https://linuxfoundation.eu"><img src="/img/lf-europe-logo.png" alt="Linux Foundation Europe logo" width="250"></a></div>
+        <div class="logo">
+          <a href="https://linuxfoundation.eu">
+            <img class="footer-logo--light" src="/img/lf-europe-logo.png" alt="Linux Foundation Europe logo" width="250">
+            <img class="footer-logo--dark" src="/img/lf-europe-white.svg" alt="Linux Foundation Europe logo" width="250">
+          </a>
+        </div>
         <p>&copy; 2026 The Servo Project Developers</p>
         <p>Copyright &copy; Servo is a project of <a class="footer-link" href="https://linuxfoundation.eu/">Linux Foundation Europe</a>.</p>
         <p>For website terms of use, trademark policy and other project policies please see <a class="footer-link" href="https://lfprojects.org">https://lfprojects.org</a>.</p>
@@ -658,17 +707,6 @@
     </div>
   </div>
 </div>
-
-<script>
-  (() => {
-    const burger = document.querySelector(".navbar-burger");
-    const menu = document.querySelector(".navbar-menu");
-    burger.onclick = () => {
-      burger.classList.toggle('is-active');
-      menu.classList.toggle('is-active');
-    };
-  })();
-</script>
 
     </footer>
   </body>
