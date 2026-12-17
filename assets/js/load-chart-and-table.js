@@ -5,7 +5,7 @@ google.charts.setOnLoadCallback(setupChart)
 
 const fetchData = fetch('https://wpt.servo.org/scores.json')
 const embed = location.search === '?embed'
-let dark_mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+let dark_mode = document.documentElement.dataset.theme === 'dark';
 
 const periodRanges = {
     'last month': 1,
@@ -201,23 +201,22 @@ function setupChart () {
             area_dropdown.onchange = update_chart
             period_dropdown.onchange = update_chart
             addEventListener("resize", update_chart);
-            if (window.matchMedia) {
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({ matches }) => {
-                    dark_mode = matches
-                    if (dark_mode) {
-                        options.legend.textStyle = { color: '#f5f5f5' }
-                        options.hAxis.textStyle = { color: '#f5f5f5' }
-                        options.vAxis.textStyle = { color: '#f5f5f5' }
-                        options.backgroundColor = '#121619'
-                    } else {
-                        options.legend.textStyle = { color: 'black' }
-                        options.hAxis.textStyle = { color: 'black' }
-                        options.vAxis.textStyle = { color: 'black' }
-                        options.backgroundColor = 'white'
-                    }
-                    update_chart()
-                })
-            }
+
+            addEventListener('theme', _ => {
+                dark_mode = document.documentElement.dataset.theme === 'dark';
+                if (dark_mode) {
+                    options.legend.textStyle = { color: '#f5f5f5' }
+                    options.hAxis.textStyle = { color: '#f5f5f5' }
+                    options.vAxis.textStyle = { color: '#f5f5f5' }
+                    options.backgroundColor = '#121619'
+                } else {
+                    options.legend.textStyle = { color: 'black' }
+                    options.hAxis.textStyle = { color: 'black' }
+                    options.vAxis.textStyle = { color: 'black' }
+                    options.backgroundColor = 'white'
+                }
+                update_chart()
+            });
             area_dropdown.value = 0
             period_dropdown.value = Object.keys(periodRanges)[4]
             update_chart()
