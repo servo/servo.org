@@ -72,7 +72,7 @@ function toolTip (date, wpt_sha, servo_version, score) {
     `
 }
 
-function setupChart() {
+function setupChart () {
     const maxDate = new Date()
 
     const options = {
