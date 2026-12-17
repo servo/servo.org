@@ -76,6 +76,15 @@ title: WPT Pass Rates
   [data-theme="dark"] .wpt-score-page #score-table th {
       border-color: var(--text-secondary);
   }
+
+  [data-theme="dark"] .google-visualization-tooltip {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+    box-shadow: 0px 2px 2px 0px alpha(var(--text-secondary) / 0.6);
+    -moz-box-shadow: 0px 2px 2px 0px alpha(var(--text-secondary) / 0.6);
+    -webkit-box-shadow: 0px 2px 2px 0px alpha(var(--text-secondary) / 0.6);
+  }
 </style>
 <div class="inner-container wpt-score-page">
   <h1>{{ title }}</h1>
