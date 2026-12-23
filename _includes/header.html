@@ -87,6 +87,7 @@
     const currentTheme = document.documentElement.getAttribute('data-theme') ||'light';
     const nextTheme = currentTheme == 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', nextTheme);
+    dispatchEvent(new CustomEvent('theme'));
     try{
       localStorage.setItem('theme', nextTheme)
     } catch (e) {}
