@@ -1,7 +1,7 @@
 const MarkdownIt = require("markdown-it");
 const MarkdownItAnchor = require("markdown-it-anchor");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
+const pluginRss = require("@11ty/eleventy-plugin-rss").default;
 
 module.exports = function(eleventyConfig) {
   eleventyConfig.setTemplateFormats(["md", "njk", "html", "css", "pdf", "liquid"]);
@@ -17,11 +17,13 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addShortcode("currentYear", () => `${new Date().getFullYear()}`);
 
-  eleventyConfig.setLibrary("md", MarkdownIt({
+  const markdown = MarkdownIt({
     html: true,
     typographer: true,
     linkify: true
-  }).use(MarkdownItAnchor, {
+  });
+  markdown.linkify.set({ fuzzyLink: true });
+  eleventyConfig.setLibrary("md", markdown.use(MarkdownItAnchor, {
     permalink: MarkdownItAnchor.permalink.linkInsideHeader({
       symbol: `
         <span class="icon hashlink"><i class="fas fa-link"></i></span>
@@ -30,7 +32,7 @@ module.exports = function(eleventyConfig) {
   }));
 
   eleventyConfig.addPlugin(syntaxHighlight);
-  eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(pluginRss, { htmlBasePluginOptions: { baseHref: "/" } });
 
   eleventyConfig.addCollection("recentBlogPosts", (collectionApi) => {
     let i =0;
